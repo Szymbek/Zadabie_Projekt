@@ -1,0 +1,25 @@
+﻿@model Projekt_helpdesk.Models.Facility
+@{
+    ViewData["Title"] = "Usuń placówkę";
+}
+
+<div class="card-soft p-4" style="max-width: 760px;">
+    <h3 class="mb-2 text-danger">Usuwanie placówki</h3>
+    <p class="text-muted">Czy na pewno chcesz usunąć tę placówkę?</p>
+
+    <div class="card-inset p-3 mb-3">
+        <div><b>ID:</b> @Model.Id</div>
+        <div><b>Nazwa:</b> @Model.Name</div>
+        <div><b>Adres:</b> @Model.Address</div>
+        <div class="text-muted small mt-2">
+            Jeśli placówka ma przypisane zgłoszenia, usunięcie zostanie zablokowane.
+        </div>
+    </div>
+
+    <div asp-validation-summary="All" class="text-danger small mb-2"></div>
+
+    <form method="post">
+        <button class="btn btn-danger">Usuń</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Anuluj</a>
+    </form>
+</div>

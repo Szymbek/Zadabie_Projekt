@@ -1,0 +1,109 @@
+﻿@model Projekt_helpdesk.ViewModels.DashboardVm
+
+@{
+    ViewData["Title"] = "Dashboard";
+    bool isAdmin = (Model.IsAdmin as bool?) ?? false;
+}
+
+<div class="hero mb-4">
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+        <div>
+            <div class="crumb">Main Page / Tickets / <b>Dashboard</b></div>
+            <h1 class="display-6 mb-0">Helpdesk</h1>
+            <div class="opacity-75 mt-2">Zarządzaj zgłoszeniami i komunikacją user–admin.</div>
+        </div>
+
+        <div class="glass" style="min-width: 280px;">
+            <div class="fw-bold mb-2">Info</div>
+            <div class="d-flex justify-content-between small opacity-75">
+                <span>Rola</span>
+                <span>@(isAdmin ? "Admin" : "User")</span>
+            </div>
+            <div class="d-flex justify-content-between small opacity-75 mt-1">
+                <span>Użytkownik</span>
+                <span>@User.Identity?.Name</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex gap-2 flex-wrap mt-4">
+        <a class="btn btn-light" asp-controller="Tickets" asp-action="My">Moje zgłoszenia</a>
+        <a class="btn btn-outline-light" asp-controller="Tickets" asp-action="Create">+ Nowe zgłoszenie</a>
+
+        @if (isAdmin)
+        {
+            <a class="btn btn-dark" asp-controller="AdminTickets" asp-action="Index">Wszystkie zgłoszenia</a>
+            <a class="btn btn-outline-light" asp-controller="Categories" asp-action="Index">Kategorie</a>
+        }
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-8">
+        <div class="card-soft p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="mb-0">Podsumowanie</h4>
+                <span class="text-muted small">Szybki podgląd</span>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="stat-tile stat-mint">
+                        <div class="stat-label">Last ticket</div>
+                       <div class="stat-value">@((Model.LastTicketId.HasValue) ? $"#{Model.LastTicketId}" : "—")</div>
+                        <div class="small opacity-75">ostatnie zgłoszenie</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-tile stat-green">
+                        <div class="stat-label">My tickets</div>
+                        <div class="stat-value">@Model.TicketsCount</div>
+                        <div class="small opacity-75">@((Model.IsAdmin) ? "łącznie w systemie" : "łącznie moje")</div>
+                  
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-tile stat-blue">
+                        <div class="stat-label">Open</div>
+                        <div class="stat-value">@Model.OpenTicketsCount</div>
+                        <div class="small opacity-75">Nowe/W trakcie</div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-4" />
+
+            <h5 class="mb-2">Co dalej?</h5>
+            <div class="text-muted">
+                • User: twórz zgłoszenia i komentuj.<br />
+                • Admin: zmieniaj status, przypisuj do siebie i odpowiadaj.
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card-soft p-4 sidebar">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <div class="side-title">Menu</div>
+                <span class="text-muted small">Skróty</span>
+            </div>
+
+            <a class="side-item" asp-controller="Tickets" asp-action="My">
+                <span>Moje zgłoszenia</span><span class="side-num">01</span>
+            </a>
+            <a class="side-item" asp-controller="Tickets" asp-action="Create">
+                <span>Nowe zgłoszenie</span><span class="side-num">02</span>
+            </a>
+
+            @if (isAdmin)
+            {
+                <a class="side-item" asp-controller="AdminTickets" asp-action="Index">
+                    <span>Wszystkie zgłoszenia</span><span class="side-num">03</span>
+                </a>
+                <a class="side-item" asp-controller="Categories" asp-action="Index">
+                    <span>Kategorie</span><span class="side-num">04</span>
+                </a>
+            }
+        </div>
+    </div>
+</div>

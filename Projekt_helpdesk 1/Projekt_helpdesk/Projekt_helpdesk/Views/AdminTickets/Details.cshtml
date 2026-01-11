@@ -1,0 +1,66 @@
+﻿@model Projekt_helpdesk.ViewModels.TicketDetailsVm
+@{
+    ViewData["Title"] = "Szczegóły (Admin)";
+    var t = Model.Ticket;
+}
+
+<div class="card card-soft p-4 mb-3">
+    <div class="d-flex justify-content-between align-items-start">
+        <div>
+            <h3 class="mb-1">@t.Title</h3>
+            <div class="text-muted">
+                Użytkownik: <b>@t.Owner?.Email</b> •
+                Kategoria: <b>@t.Category?.Name</b> •
+                Placówka: <b>@t.Facility?.Name</b> •
+                Data: <b>@t.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy")</b>
+            </div>
+            <div class="text-muted mt-1">
+                Przypisany: <b>@(t.AssignedAdmin?.Email ?? "—")</b>
+            </div>
+        </div>
+
+        <div class="text-end">
+            <form asp-action="ChangeStatus" method="post" class="d-flex gap-2 align-items-center justify-content-end">
+                <input type="hidden" name="ticketId" value="@t.Id" />
+                <select class="form-select form-select-sm" name="status">
+                    @foreach (var s in Enum.GetValues(typeof(Projekt_helpdesk.Models.TicketStatus)).Cast<Projekt_helpdesk.Models.TicketStatus>())
+                    {
+                        <option value="@s" selected="@(s == t.Status)">@s</option>
+                    }
+                </select>
+                <button class="btn btn-sm btn-dark">Zmień status</button>
+            </form>
+
+            <form asp-action="AssignToMe" method="post" class="mt-2">
+                <input type="hidden" name="ticketId" value="@t.Id" />
+                <button class="btn btn-sm btn-outline-primary">Przypisz do mnie</button>
+            </form>
+        </div>
+    </div>
+
+    <hr />
+    <h6 class="text-muted">Opis</h6>
+    <p class="mb-0">@t.Description</p>
+</div>
+
+<div class="card card-soft p-4">
+    <h5 class="mb-3">Historia komunikacji</h5>
+
+    <div class="d-flex flex-column gap-2 mb-3">
+        @foreach (var c in t.Comments.OrderBy(x => x.CreatedAt))
+        {
+            <div class="comment @(c.IsAdmin ? "comment-admin" : "comment-user")">
+                <div class="small text-muted mb-1">
+                    <b>@(c.IsAdmin ? "Admin" : "User")</b> • @c.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")
+                </div>
+                <div>@c.Content</div>
+            </div>
+        }
+    </div>
+
+    <form asp-action="AddComment" method="post" class="d-flex gap-2">
+        <input type="hidden" name="ticketId" value="@t.Id" />
+        <input name="content" class="form-control" placeholder="Odpowiedz jako admin..." />
+        <button class="btn btn-dark">Wyślij</button>
+    </form>
+</div>

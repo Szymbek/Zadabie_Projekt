@@ -1,0 +1,36 @@
+﻿@model List<Projekt_helpdesk.Models.Ticket>
+@{
+    ViewData["Title"] = "Wszystkie zgłoszenia (Admin)";
+}
+
+<h3 class="mb-3">Lista wszystkich zgłoszeń</h3>
+
+<div class="card card-soft p-3">
+    <table class="table align-middle mb-0">
+        <thead>
+            <tr>
+                <th>Numer zgłoszenia</th>
+                <th>Tytuł</th>
+                <th>Użytkownik</th>
+                <th>Status</th>
+                <th>Przypisany</th>
+                <th class="text-end">Akcje</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var t in Model)
+            {
+                <tr>
+                    <td>@t.Id</td>
+                    <td class="fw-semibold">@t.Title</td>
+                    <td>@t.Owner?.Email</td>
+                    <td>@t.Status</td>
+                    <td>@(t.AssignedAdmin?.Email ?? "—")</td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-dark" asp-action="Details" asp-route-id="@t.Id">Szczegóły</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

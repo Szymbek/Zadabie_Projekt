@@ -1,0 +1,63 @@
+﻿@model Projekt_helpdesk.ViewModels.TicketCreateVm
+@{
+    ViewData["Title"] = "Edycja zgłoszenia";
+    var categories = ViewBag.Categories as List<Projekt_helpdesk.Models.Category> ?? new();
+    var facilities = ViewBag.Facilities as List<Projekt_helpdesk.Models.Facility> ?? new();
+
+}
+
+<div class="card card-soft p-4" style="max-width: 860px;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="mb-0">Edycja zgłoszenia</h3>
+        <span class="badge bg-secondary badge-soft">Tylko status: Nowe</span>
+    </div>
+
+    <form asp-action="Edit" method="post" class="row g-3">
+        <input type="hidden" name="id" value="@Context.Request.RouteValues["id"]" />
+
+        <div class="col-12">
+            <label class="form-label">Tytuł</label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger small"></span>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">Kategoria</label>
+            <select asp-for="CategoryId" class="form-select">
+                <option value="">-- wybierz --</option>
+                @foreach (var c in categories)
+                {
+                    <option value="@c.Id">@c.Name</option>
+                }
+            </select>
+            <span asp-validation-for="CategoryId" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Placówka</label>
+            <select asp-for="FacilityId" class="form-select">
+                <option value="">-- wybierz --</option>
+                @foreach (var f in facilities)
+                {
+                    <option value="@f.Id">@f.Name</option>
+                }
+            </select>
+            <span asp-validation-for="FacilityId" class="text-danger small"></span>
+        </div>
+
+
+        <div class="col-12">
+            <label class="form-label">Opis</label>
+            <textarea asp-for="Description" class="form-control" rows="6"></textarea>
+            <span asp-validation-for="Description" class="text-danger small"></span>
+        </div>
+
+        <div class="col-12 d-flex gap-2">
+            <button class="btn btn-primary">Zapisz zmiany</button>
+            <a class="btn btn-outline-secondary" asp-action="My">Anuluj</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

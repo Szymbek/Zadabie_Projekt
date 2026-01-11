@@ -1,0 +1,33 @@
+﻿@model Projekt_helpdesk.Models.Facility
+@{
+    ViewData["Title"] = "Edycja placówki";
+}
+
+<div class="card-soft p-4" style="max-width: 760px;">
+    <h3 class="mb-3">Edycja placówki</h3>
+
+    <form method="post" class="row g-3">
+        <input type="hidden" asp-for="Id" />
+
+        <div class="col-12">
+            <label class="form-label">Nazwa</label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger small"></span>
+        </div>
+
+        <div class="col-12">
+            <label class="form-label">Adres</label>
+            <input asp-for="Address" class="form-control" />
+            <span asp-validation-for="Address" class="text-danger small"></span>
+        </div>
+
+        <div class="col-12 d-flex gap-2">
+            <button class="btn btn-primary">Zapisz</button>
+            <a class="btn btn-outline-secondary" asp-action="Index">Anuluj</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

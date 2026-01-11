@@ -1,0 +1,19 @@
+﻿@model Projekt_helpdesk.Models.Category
+@{
+    ViewData["Title"] = "Usuń kategorię";
+}
+
+<div class="card card-soft p-4" style="max-width: 640px;">
+    <h3 class="mb-2 text-danger">Usuwanie kategorii</h3>
+    <p class="text-muted">Czy na pewno chcesz usunąć kategorię?</p>
+
+    <div class="border rounded-3 p-3 bg-light mb-3">
+        <div><b>Numer zgłoszenia:</b> @Model.Id</div>
+        <div><b>Nazwa:</b> @Model.Name</div>
+    </div>
+
+    <form method="post">
+        <button class="btn btn-danger">Usuń</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Anuluj</a>
+    </form>
+</div>
